@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { copy } from "@/data/copy";
 import { site } from "@/data/portfolio";
 import { theme } from "@/config/theme";
+import { AnimatedHeroRoles } from "./animated-hero-roles";
 
 // A lightweight, original ink field. No images, video, or WebGL dependency.
 export function Hero() {
@@ -215,13 +216,7 @@ export function Hero() {
         <ellipse cx="71" cy="47" rx="11" ry="4" transform="rotate(28 71 47)" />
       </svg>
       <div className="hero-headline-area">
-        <h1
-          id="hero-title"
-          aria-label={`${site.name}, ${copy.hero.accessibleTitle}`}
-        >
-          <span className="hero-word hero-word--first">{copy.hero.line1}</span>
-          <span className="hero-word hero-word--second">{copy.hero.line2}</span>
-        </h1>
+        <AnimatedHeroRoles />
       </div>
       <div className="hero-reference-footer">
         <div className="hero-role">

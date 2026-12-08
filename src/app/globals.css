@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
   --space-1: 0.35rem;
@@ -42,6 +45,26 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--foreground);
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--background));
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--accent);
+  --color-destructive-foreground: var(--accent-contrast);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: var(--card-radius);
+  --radius-lg: var(--radius);
 }
 * {
   box-sizing: border-box;
@@ -84,19 +107,19 @@ input,
 textarea {
   font: inherit;
 }
-button {
-  color: inherit;
-  cursor: pointer;
+@layer base {
+  button {
+    color: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+  }
 }
 button,
 a,
 input,
 textarea {
   -webkit-tap-highlight-color: transparent;
-}
-button {
-  border: 0;
-  background: none;
 }
 a:focus-visible,
 button:focus-visible,
@@ -240,6 +263,7 @@ svg {
   font-weight: 500;
 }
 .motion-control {
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -248,27 +272,31 @@ svg {
   text-transform: inherit;
   letter-spacing: inherit;
 }
-.motion-control:disabled {
-  cursor: default;
-}
-.motion-track {
+.motion-switch {
   width: 1.85rem;
   height: 1rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   border: var(--border-width) solid currentColor;
   border-radius: var(--button-radius);
   padding: 0.12rem;
+  background: transparent;
+  box-shadow: none;
 }
-.motion-track > span {
+.motion-switch > span {
+  translate: none;
   width: 0.6rem;
   height: 0.6rem;
-  background: currentColor;
+  background: var(--foreground);
   border-radius: 50%;
   transition: transform var(--duration) var(--ease);
+  box-shadow: none;
 }
-.motion-control[aria-checked="true"] .motion-track > span {
+.motion-switch > span[data-state="checked"] {
   transform: translateX(0.85rem);
+}
+.motion-switch > span[data-state="unchecked"] {
+  transform: translateX(0);
 }
 .page-shell:has(.hero-reference) {
   max-width: none;
@@ -337,6 +365,33 @@ svg {
 .hero-word--second {
   text-align: right;
   margin-top: var(--hero-line-gap);
+}
+.hero-rotator {
+  position: relative;
+}
+.hero-headline-sizer {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero-role-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-role-slide > .hero-word {
+  width: 100%;
+}
+.hero-role-slide--wide {
+  font-size: var(--hero-role-wide-size);
+}
+.hero-role-slide--single {
+  font-size: var(--hero-role-single-size);
+}
+.hero-role-slide--single > .hero-word {
+  text-align: center;
 }
 .hero-reference-footer {
   position: relative;
@@ -602,7 +657,7 @@ svg {
   flex-wrap: wrap;
   padding-top: 0.2rem;
 }
-.project-tags > span {
+.project-tags > .project-tag {
   font-size: 0.625rem;
   border: var(--border-width) solid var(--border);
   border-radius: var(--button-radius);

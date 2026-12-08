@@ -8,6 +8,10 @@ import { theme } from "@/config/theme";
 import { Asterisk, ProjectVisual } from "./visuals";
 import { RibbonLoop } from "./ribbon-loop";
 import { MotionToggle } from "./motion-toggle";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { Textarea } from "./ui/textarea";
+import { Badge } from "./ui/badge";
 export function Reveal({
   children,
   className = "",
@@ -112,7 +116,9 @@ export function WorkGallery() {
                   </div>
                   <div className="project-tags">
                     {p.tags.map((t) => (
-                      <span key={t}>{t}</span>
+                      <Badge key={t} variant="outline" className="project-tag">
+                        {t}
+                      </Badge>
                     ))}
                   </div>
                 </div>
@@ -191,7 +197,7 @@ export function ContactForm() {
   }
   return (
     <div className="contact-form-wrap">
-      <button
+      <Button
         className="button button-dark"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
@@ -199,13 +205,13 @@ export function ContactForm() {
       >
         {open ? copy.contact.close : copy.contact.open}
         <span>✳</span>
-      </button>
+      </Button>
       {open && (
         <form id="project-form" className="contact-form" onSubmit={submit}>
           <div className="form-row">
             <label>
               {copy.contact.name}
-              <input
+              <Input
                 name="name"
                 autoComplete="name"
                 required
@@ -215,7 +221,7 @@ export function ContactForm() {
             </label>
             <label>
               {copy.contact.email}
-              <input
+              <Input
                 type="email"
                 name="email"
                 autoComplete="email"
@@ -226,7 +232,7 @@ export function ContactForm() {
           </div>
           <label>
             {copy.contact.message}
-            <textarea
+            <Textarea
               name="message"
               required
               rows={4}
@@ -234,9 +240,9 @@ export function ContactForm() {
               maxLength={5000}
             />
           </label>
-          <button className="button button-dark" type="submit">
+          <Button className="button button-dark" type="submit">
             {copy.contact.submit}
-          </button>
+          </Button>
           <p role="status">{ready ? copy.contact.ready : copy.contact.help}</p>
         </form>
       )}

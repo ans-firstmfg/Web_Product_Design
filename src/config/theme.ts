@@ -48,8 +48,17 @@ export const theme = {
     "hero-line-gap": "clamp(1rem, 2.4vw, 3rem)",
     "hero-ink-blur": "clamp(3px, 0.65vw, 12px)",
     "hero-viewport-height": "100svh",
+    "hero-role-wide-size": "clamp(1.25rem, 8.2cqw, 10rem)",
+    "hero-role-single-size": "clamp(4rem, 22cqw, 26rem)",
   },
   motion: { duration: 0.65, distance: 22 },
+  roleMotion: {
+    holdMs: 3200,
+    duration: 0.42,
+    travel: 18,
+    blur: 8,
+    ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+  },
   heroMotion: {
     lines: 34,
     steps: 84,

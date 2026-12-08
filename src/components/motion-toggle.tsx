@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { copy } from "@/data/copy";
+import { Switch } from "@/components/ui/switch";
 
 export function MotionToggle() {
   const [enabled, setEnabled] = useState(true);
@@ -24,8 +25,7 @@ export function MotionToggle() {
     preference.addEventListener("change", sync);
     return () => preference.removeEventListener("change", sync);
   }, []);
-  function toggle() {
-    const next = !enabled;
+  function toggle(next: boolean) {
     setEnabled(next);
     document.documentElement.dataset.motion = next ? "on" : "off";
     try {
@@ -35,19 +35,20 @@ export function MotionToggle() {
     }
   }
   return (
-    <button
+    <label
       className="motion-control"
-      role="switch"
-      aria-checked={enabled}
-      aria-label={copy.hero.motionLabel}
-      disabled={reduced}
+      htmlFor="hero-motion"
       title={reduced ? copy.hero.reducedMotionHint : copy.hero.motionLabel}
-      onClick={toggle}
     >
       {copy.hero.motion}
-      <span className="motion-track" aria-hidden="true">
-        <span />
-      </span>
-    </button>
+      <Switch
+        id="hero-motion"
+        className="motion-switch"
+        checked={enabled}
+        disabled={reduced}
+        onCheckedChange={toggle}
+        aria-label={copy.hero.motionLabel}
+      />
+    </label>
   );
 }
