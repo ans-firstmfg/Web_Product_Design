@@ -7,6 +7,7 @@ import { site, projects, filters, playgroundItems } from "@/data/portfolio";
 import { theme } from "@/config/theme";
 import { Asterisk, ProjectVisual } from "./visuals";
 import { RibbonLoop } from "./ribbon-loop";
+import { MotionToggle } from "./motion-toggle";
 export function Reveal({
   children,
   className = "",
@@ -49,6 +50,7 @@ export function Header() {
       <Link href="/" className="wordmark" aria-label="Veluee home">
         {site.name.toLowerCase()}
         <span>®</span>
+        <small className="brand-caption">{copy.hero.brandCaption}</small>
       </Link>
       <nav aria-label="Main navigation">
         {site.navigation.map((n) => (
@@ -59,6 +61,7 @@ export function Header() {
         <a className="nav-contact" href="/#contact">
           {copy.contact.navLabel} <RibbonLoop variant="nav" />
         </a>
+        <MotionToggle />
         <button
           className="theme-toggle"
           onClick={toggle}

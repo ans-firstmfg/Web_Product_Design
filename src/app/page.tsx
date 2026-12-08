@@ -7,7 +7,7 @@ import {
   testimonials,
   sections,
 } from "@/data/portfolio";
-import { Flower, Asterisk } from "@/components/visuals";
+import { Asterisk } from "@/components/visuals";
 import { RibbonLoop } from "@/components/ribbon-loop";
 import {
   WorkGallery,
@@ -17,6 +17,7 @@ import {
   CopyEmail,
 } from "@/components/interactions";
 import { SectionHeading, Footer, JsonLd } from "@/components/sections";
+import { Hero } from "@/components/hero";
 export default function Home() {
   return (
     <>
@@ -40,64 +41,7 @@ export default function Home() {
         }}
       />
       <main id="main-content">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-topline">
-            <span className="eyebrow">{copy.hero.eyebrow}</span>
-            <span className="availability">
-              <i />
-              {site.availability}
-            </span>
-          </div>
-          <div className="hero-composition">
-            <div className="hero-copy">
-              <h1 id="hero-title">
-                {copy.hero.line1}
-                <br />
-                {copy.hero.line2}
-                <br />
-                <span>{copy.hero.feeling}</span>
-                <Asterisk className="headline-star" />
-              </h1>
-              <div className="hero-intro">
-                <span className="intro-line" />
-                <p>{site.intro}</p>
-              </div>
-              <div className="hero-actions">
-                <a className="button button-dark" href="#work">
-                  {copy.hero.workCta} <span>✳</span>
-                </a>
-                <a className="text-link" href="#about">
-                  {copy.hero.aboutCta}
-                </a>
-              </div>
-            </div>
-            <div className="hero-art">
-              <div className="flower-orbit" />
-              <Flower />
-              <div className="art-note">
-                {copy.hero.note}
-                <br />
-                <em>{copy.hero.noteAccent}</em>
-                <svg viewBox="0 0 80 50" fill="none" aria-hidden="true">
-                  <path
-                    d="M5 8q65-20 62 27m-12-8 12 10 8-13"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                  />
-                </svg>
-              </div>
-              <span className="art-vertical">{copy.hero.vertical}</span>
-              <span className="flower-caption">{copy.hero.caption}</span>
-            </div>
-          </div>
-          <div className="hero-bottom">
-            <span>{site.location}</span>
-            <span>
-              {copy.hero.scroll} <span className="scroll-line" />
-            </span>
-            <span>{copy.hero.signoff}</span>
-          </div>
-        </section>
+        <Hero />
         {sections.work && (
           <section className="section work-section" id="work">
             <SectionHeading

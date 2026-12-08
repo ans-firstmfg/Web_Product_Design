@@ -2,17 +2,16 @@
 export const copy = {
   hero: {
     eyebrow: "INDEPENDENT DESIGNER & CREATIVE DEVELOPER",
-    line1: "Good design.",
-    line2: "A little more",
-    feeling: "feeling.",
-    workCta: "Explore my work",
-    aboutCta: "A bit about me",
-    note: "a curious mind,",
-    noteAccent: "an open heart.",
-    vertical: "STRATEGY MEETS INTUITION",
-    caption: "MADE OF IDEAS, NOT TEMPLATES.",
-    scroll: "Scroll to discover",
-    signoff: "Thoughtful by design. Human by nature.",
+    line1: "DESIGN",
+    line2: "ENGINEER",
+    accessibleTitle: "independent designer and creative developer",
+    brandCaption: "Independent by design",
+    scroll: "Scroll to work",
+    interactionHint: "Move to stir. Click to leave a little ink.",
+    motion: "Motion",
+    motionLabel: "Animate the hero ink field",
+    reducedMotionHint:
+      "Motion is paused to respect your reduced-motion preference.",
   },
   work: {
     eyebrow: "SELECTED WORK, 2025—2026",

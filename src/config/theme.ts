@@ -40,8 +40,25 @@ export const theme = {
     "ribbon-rest-rotation": "-8deg",
     "ribbon-hover-rotation": "4deg",
     "ribbon-hover-lift": "-0.45rem",
+    "header-height": "clamp(7rem, 14svh, 9rem)",
+    "hero-font-size": "clamp(2.5rem, 12.6cqw, 16rem)",
+    "hero-font-weight": "400",
+    "hero-letter-spacing": "-0.055em",
+    "hero-line-height": "0.98",
+    "hero-line-gap": "clamp(1rem, 2.4vw, 3rem)",
+    "hero-ink-blur": "clamp(3px, 0.65vw, 12px)",
+    "hero-viewport-height": "100svh",
   },
   motion: { duration: 0.65, distance: 22 },
+  heroMotion: {
+    lines: 34,
+    steps: 84,
+    opacity: 0.034,
+    speed: 0.008,
+    maxPixelRatio: 1.5,
+    maxDrops: 8,
+    dropLifetime: 65,
+  },
 };
 function vars(values: Record<string, string>) {
   return Object.entries(values)
