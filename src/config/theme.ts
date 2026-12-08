@@ -29,6 +29,13 @@ export const theme = {
     "card-radius": "0.45rem",
     duration: "280ms",
     ease: "cubic-bezier(.2,.7,.2,1)",
+    "ribbon-highlight": "#ffd2a8",
+    "ribbon-shadow": "#811c13",
+    "ribbon-width": "clamp(6rem, 18vw, 16rem)",
+    "ribbon-duration": "800ms",
+    "ribbon-rest-rotation": "-8deg",
+    "ribbon-hover-rotation": "4deg",
+    "ribbon-hover-lift": "-0.45rem",
   },
   motion: { duration: 0.65, distance: 22 },
 };

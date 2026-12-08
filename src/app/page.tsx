@@ -8,6 +8,7 @@ import {
   sections,
 } from "@/data/portfolio";
 import { Flower, Asterisk } from "@/components/visuals";
+import { RibbonLoop } from "@/components/ribbon-loop";
 import {
   WorkGallery,
   Reveal,
@@ -289,7 +290,7 @@ export default function Home() {
                 <br />
                 <em>{copy.contact.accent}</em>
               </h2>
-              <Asterisk />
+              <RibbonLoop />
             </div>
             <div className="contact-bottom">
               <div>

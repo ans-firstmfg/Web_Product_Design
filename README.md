@@ -35,6 +35,8 @@ The four mockups are reusable SVG/CSS artwork, not functioning applications insi
 
 ### Branding and themes
 
+The contact section uses an original vector ribbon in `src/components/ribbon-loop.tsx`. Its color follows the accent token; highlight, shadow, width, resting angle, hover angle, lift, and duration are editable in `theme.tokens` using the `ribbon-` keys. Pointer hover and keyboard focus add a gentle tilt and lift. Reduced-motion preferences disable this movement.
+
 Change `theme.light` / `theme.dark` for semantic colors. `theme.tokens` controls font stacks, maximum content width, outer padding, section spacing, radii, transitions, and easing. These values are converted to CSS custom properties once in the root layout. Change the shared scales and artwork colors in the `:root` block of `globals.css` for finer control. The dark theme is saved in the visitor’s local storage. Local system font stacks avoid font downloads and rendering shifts.
 
 Responsive layout uses `clamp`, `min`, Grid `auto-fit`/`minmax`, wrapping Flexbox, and component container queries. The only traditional media query respects reduced-motion preferences. Change the shared tokens instead of adding viewport breakpoints.
