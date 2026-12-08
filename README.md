@@ -1,0 +1,66 @@
+# Veluee — a portfolio with feeling
+
+A complete Next.js App Router portfolio built with TypeScript, Tailwind CSS 4, Framer Motion, and a centralized design system. The visual identity pairs warm paper, vermilion, oversized grotesk type, and editorial serif accents. Custom SVG and CSS project mockups remain crisp at every size.
+
+## Local development
+
+```sh
+npm install
+npm run dev
+```
+
+Open the URL printed by Next.js. Use `npm run build` for the production build. This project uses `output: "export"`; deploy the generated `out/` directory on any static host. `next start` does not serve static exports. The Sites manifest in `.openai/hosting.json` points at `out`.
+
+## Editing the portfolio
+
+Homepage headings, captions, and shared interface labels live in `src/data/copy.ts`.
+
+| File                              | Purpose                                                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/data/portfolio.ts`           | Identity, contact details, navigation, social URLs, project content, services, experience, testimonials, playground labels, and section switches |
+| `src/config/theme.ts`             | Light/dark color palettes, fonts, container widths, section spacing, corner radii, transitions, and Framer Motion settings                       |
+| `src/app/globals.css`             | Central spacing/type scales, artwork palettes, component styles, and intrinsic layout rules                                                      |
+| `src/components/visuals.tsx`      | Original SVG flower and the four art-directed project mockups                                                                                    |
+| `src/components/interactions.tsx` | Gallery filters, saved theme preference, scroll reveals, interactive experiments, email copying, and contact form                                |
+| `src/components/sections.tsx`     | Shared section headings, footer, structured data                                                                                                 |
+| `src/app/work/[slug]/page.tsx`    | Shared project case-study template and project metadata                                                                                          |
+
+The projects, portrait, experience, social profile destinations, and testimonials are **sample content**. Replace them with your own before a public launch. Social URLs currently lead to each platform’s home page. Testimonials and concepts are visibly identified as illustrative on the site.
+
+### Projects
+
+Edit or add entries in `projects`. Each entry needs a unique URL-safe `slug`, title, subtitle, category, tags, year, visual variant, description, challenge, approach, outcome, and deliverables. Build again after adding a project: `generateStaticParams` creates a page for every entry. The gallery and “next project” links update automatically. Categories match the `filters` list.
+
+The four mockups are reusable SVG/CSS artwork, not functioning applications inside the portfolio. Replace `ProjectVisual` with your actual screenshots when ready. Add local assets under `public/images/` and reference them as `/images/your-image.webp` with descriptive alt text and explicit dimensions. For local assets, generate appropriately sized WebP/AVIF files before deployment; the static host has no Next.js image server. Remote sample photos use Unsplash’s image transformation service via `src/lib/image-loader.ts`, including responsive widths, automatic format selection, and lazy loading. Keep the photo URLs in the relevant content entry when replacing them.
+
+### Branding and themes
+
+Change `theme.light` / `theme.dark` for semantic colors. `theme.tokens` controls font stacks, maximum content width, outer padding, section spacing, radii, transitions, and easing. These values are converted to CSS custom properties once in the root layout. Change the shared scales and artwork colors in the `:root` block of `globals.css` for finer control. The dark theme is saved in the visitor’s local storage. Local system font stacks avoid font downloads and rendering shifts.
+
+Responsive layout uses `clamp`, `min`, Grid `auto-fit`/`minmax`, wrapping Flexbox, and component container queries. The only traditional media query respects reduced-motion preferences. Change the shared tokens instead of adding viewport breakpoints.
+
+### Sections and navigation
+
+Set a field in `sections` to `false` to hide its section. Keep `site.navigation` aligned with enabled sections. The homepage is assembled from reusable components; editorial heading copy is in `src/data/copy.ts`, while portfolio records are in `src/data/portfolio.ts`. Keep those compositions short when changing headings so that fluid type retains its intended rhythm.
+
+### Contact
+
+Set `site.email` to your working address. The accessible contact form validates name, email, and message, then opens the visitor’s email client with an encoded draft. **It does not send or store messages.** The visitor reviews and sends the draft from their email app. The site clearly explains this behavior. Connect a form service or server endpoint if you need delivery without an installed email client; keep success states tied to confirmed delivery.
+
+### SEO and domain
+
+`site.domain` is `https://veluee.com`. The root layout defines title templates, description, canonical URL, Open Graph, Twitter cards, and the icon. Each project supplies unique metadata and CreativeWork JSON-LD. The home page includes Person and WebSite JSON-LD. `sitemap.ts` and `robots.ts` generate production URLs from the same content.
+
+Edit `public/og-source.svg` and regenerate the social card with:
+
+```sh
+node -e "require('sharp')('public/og-source.svg').png().toFile('public/og-image.png')"
+```
+
+The production domain in SEO metadata does not connect DNS. Attach `veluee.com` to your chosen hosting provider and set its returned DNS records before the public launch. The initial Sites deployment is an owner-private preview on a `chatgpt.site` address. Public access and custom-domain DNS are separate hosting settings.
+
+## Accessibility and verification
+
+Semantic landmarks and headings, a skip link, visible keyboard focus, associated form labels, project-filter pressed states, sufficient touch targets, and reduced-motion support are included. Project content remains readable without animations. Images reserve space to avoid layout shifts. Verify the real replacement content on narrow screens, with a keyboard, and in both themes before launch.
+
+The production build performs TypeScript checks and prerenders the home page, four case studies, sitemap, robots, and 404 page. Run `npm run typecheck` for an independent TypeScript pass. Browser checks cover the gallery filter, case-study navigation, theme toggle, playground controls, form expansion, and mobile layout. Actual email delivery requires sending the draft from a configured email client.
