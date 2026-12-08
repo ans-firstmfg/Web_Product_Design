@@ -35,7 +35,7 @@ The four mockups are reusable SVG/CSS artwork, not functioning applications insi
 
 ### Branding and themes
 
-The contact section uses an original vector ribbon in `src/components/ribbon-loop.tsx`. Its color follows the accent token; highlight, shadow, width, resting angle, hover angle, lift, and duration are editable in `theme.tokens` using the `ribbon-` keys. Pointer hover and keyboard focus add a gentle tilt and lift. Reduced-motion preferences disable this movement.
+The navbar, principles strip, service rows, and contact section share the original vector ribbon through `src/components/ribbon-loop.tsx`. Choose its `nav`, `divider`, `service`, or `contact` variant to match the placement. Geometry is defined once in `src/components/ribbon-definitions.tsx` and mounted in the root layout, keeping repeated icons lightweight. Its color follows the accent token; highlight, shadow, placement widths, resting angle, hover angle, lift, and duration are editable in `theme.tokens` using the `ribbon-` keys. Pointer hover and navbar/contact keyboard focus add a gentle tilt and lift. Reduced-motion preferences disable this movement.
 
 Change `theme.light` / `theme.dark` for semantic colors. `theme.tokens` controls font stacks, maximum content width, outer padding, section spacing, radii, transitions, and easing. These values are converted to CSS custom properties once in the root layout. Change the shared scales and artwork colors in the `:root` block of `globals.css` for finer control. The dark theme is saved in the visitor’s local storage. Local system font stacks avoid font downloads and rendering shifts.
 

@@ -3,6 +3,7 @@ import { site } from "@/data/portfolio";
 import { themeCSS } from "@/config/theme";
 import { Header } from "@/components/interactions";
 import "./globals.css";
+import { RibbonDefinitions } from "@/components/ribbon-definitions";
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
   title: {
@@ -47,6 +48,7 @@ export default function RootLayout({
         <style dangerouslySetInnerHTML={{ __html: themeCSS }} />
       </head>
       <body id="top">
+        <RibbonDefinitions />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

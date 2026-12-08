@@ -215,9 +215,8 @@ svg {
   align-items: center;
   margin-left: var(--space-4);
 }
-.tiny-spark {
-  color: var(--accent);
-  font-size: 1.3rem;
+.nav-contact .ribbon-loop {
+  width: var(--ribbon-nav-width);
 }
 .theme-toggle {
   border-left: var(--border-width) solid var(--border);
@@ -1001,9 +1000,8 @@ svg {
   font-size: clamp(1rem, 1.6vw, 1.6rem);
   letter-spacing: -0.03em;
 }
-.belief-strip > svg {
-  width: 1.5rem;
-  color: var(--accent);
+.belief-strip > .ribbon-loop {
+  width: var(--ribbon-divider-width);
 }
 .about-section {
   display: grid;
@@ -1101,13 +1099,15 @@ svg {
   font-size: var(--text-xs);
   color: var(--muted);
 }
-.service-row > svg {
-  width: 1.5rem;
-  color: var(--accent);
-  transition: transform 0.7s var(--ease);
+.service-row > .ribbon-loop {
+  width: var(--ribbon-service-width);
 }
-.service-row:hover > svg {
-  transform: rotate(90deg);
+.service-row:hover > .ribbon-loop,
+.belief-strip > .ribbon-loop:hover,
+.nav-contact:hover .ribbon-loop,
+.nav-contact:focus-visible .ribbon-loop {
+  transform: translateY(var(--ribbon-compact-lift))
+    rotate(var(--ribbon-hover-rotation));
 }
 .service-list {
   border-bottom: var(--border-width) solid var(--border);
@@ -1323,16 +1323,23 @@ svg {
 .contact-title h2 em {
   color: var(--accent);
 }
-.contact-ribbon {
-  width: var(--ribbon-width);
+.ribbon-definitions {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ribbon-loop {
   height: auto;
-  margin-inline-start: auto;
   overflow: visible;
   transform: rotate(var(--ribbon-rest-rotation));
+  transition: transform var(--ribbon-duration) var(--ease);
+}
+.contact-ribbon {
+  width: var(--ribbon-width);
+  margin-inline-start: auto;
   filter: drop-shadow(
     0 1rem 0.8rem color-mix(in srgb, var(--ribbon-shadow) 12%, transparent)
   );
-  transition: transform var(--ribbon-duration) var(--ease);
 }
 .contact-title:hover .contact-ribbon,
 .contact-section:focus-within .contact-ribbon {
@@ -1598,6 +1605,11 @@ svg {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ribbon-loop,
+  .service-row:hover > .ribbon-loop,
+  .belief-strip > .ribbon-loop:hover,
+  .nav-contact:hover .ribbon-loop,
+  .nav-contact:focus-visible .ribbon-loop,
   .contact-ribbon,
   .contact-title:hover .contact-ribbon,
   .contact-section:focus-within .contact-ribbon {

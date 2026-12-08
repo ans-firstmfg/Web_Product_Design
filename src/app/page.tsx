@@ -121,9 +121,9 @@ export default function Home() {
         )}
         <div className="belief-strip">
           <span>{copy.beliefs[0]}</span>
-          <Asterisk />
+          <RibbonLoop variant="divider" />
           <span>{copy.beliefs[1]}</span>
-          <Asterisk />
+          <RibbonLoop variant="divider" />
           <span>{copy.beliefs[2]}</span>
         </div>
         {sections.about && (
@@ -197,7 +197,7 @@ export default function Home() {
                     <p>{s.description}</p>
                     <span>{s.items}</span>
                   </div>
-                  <Asterisk />
+                  <RibbonLoop variant="service" />
                 </Reveal>
               ))}
             </div>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { site, projects, filters, playgroundItems } from "@/data/portfolio";
 import { theme } from "@/config/theme";
 import { Asterisk, ProjectVisual } from "./visuals";
+import { RibbonLoop } from "./ribbon-loop";
 export function Reveal({
   children,
   className = "",
@@ -56,7 +57,7 @@ export function Header() {
           </Link>
         ))}
         <a className="nav-contact" href="/#contact">
-          {copy.contact.navLabel} <span className="tiny-spark">✳</span>
+          {copy.contact.navLabel} <RibbonLoop variant="nav" />
         </a>
         <button
           className="theme-toggle"
