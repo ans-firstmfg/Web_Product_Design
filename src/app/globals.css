@@ -318,29 +318,40 @@ svg {
   isolation: isolate;
   container-type: inline-size;
 }
-.hero-ink-field,
-.hero-static-field {
+.bubbles {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.bubbles-canvas,
+.bubbles-fallback {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
-  filter: blur(var(--hero-ink-blur));
-  mask-image: linear-gradient(
-    90deg,
-    transparent 18%,
-    black 43%,
-    black 88%,
-    transparent
-  );
+  transition: opacity var(--duration) var(--ease);
 }
-.hero-ink-specks {
+.bubbles-canvas {
+  opacity: 0;
+}
+.bubbles[data-ready="true"] .bubbles-canvas {
+  opacity: 1;
+}
+.bubbles[data-ready="true"] .bubbles-fallback {
+  opacity: 0;
+}
+.bubbles-content {
+  position: relative;
+  z-index: 1;
+}
+.hero-bubbles {
   position: absolute;
-  top: 0;
-  left: 10%;
-  width: clamp(3.5rem, 6vw, 6rem);
-  height: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  z-index: 0;
   pointer-events: none;
 }
 .hero-headline-area {

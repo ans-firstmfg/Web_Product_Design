@@ -34,9 +34,9 @@ export const copy = {
     accessibleTitle: "independent designer and creative developer",
     brandCaption: "Independent by design",
     scroll: "Scroll to work",
-    interactionHint: "Move to stir. Click to leave a little ink.",
+    interactionHint: "Move to drift. Click to pop.",
     motion: "Motion",
-    motionLabel: "Animate the hero text and ink",
+    motionLabel: "Animate the hero text and bubbles",
     reducedMotionHint:
       "Motion is paused to respect your reduced-motion preference.",
   },
