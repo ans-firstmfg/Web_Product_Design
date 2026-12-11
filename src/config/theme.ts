@@ -3,6 +3,7 @@ export const theme = {
   light: {
     background: "#f8f7f4",
     surface: "#eeede8",
+    surfaceRaised: "#fffefa",
     foreground: "#252522",
     muted: "#696963",
     border: "#deded6",
@@ -12,6 +13,7 @@ export const theme = {
   dark: {
     background: "#20211e",
     surface: "#2d2e29",
+    surfaceRaised: "#30312c",
     foreground: "#f3f1e9",
     muted: "#b8b8ad",
     border: "#45463f",

@@ -32,7 +32,6 @@ export const copy = {
       },
     ],
     accessibleTitle: "independent designer and creative developer",
-    brandCaption: "Independent by design",
     scroll: "Scroll to work",
     interactionHint: "Move to drift. Click to pop.",
     motion: "Motion",

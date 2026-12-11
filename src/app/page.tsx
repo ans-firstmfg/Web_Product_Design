@@ -18,6 +18,7 @@ import {
 } from "@/components/interactions";
 import { SectionHeading, Footer, JsonLd } from "@/components/sections";
 import { Hero } from "@/components/hero";
+import { PortfolioSections } from "./portfoilo2/page-content";
 export default function Home() {
   return (
     <>
@@ -42,6 +43,7 @@ export default function Home() {
       />
       <main id="main-content">
         <Hero />
+        <PortfolioSections embedded />
         {sections.work && (
           <section className="section work-section" id="work">
             <SectionHeading

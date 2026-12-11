@@ -11,6 +11,8 @@ npm run dev
 
 Open the URL printed by Next.js. Use `npm run build` for the production build. This project uses `output: "export"`; deploy the generated `out/` directory on any static host. `next start` does not serve static exports. The Sites manifest in `.openai/hosting.json` points at `out`.
 
+The shared header sticks to the top, hides when scrolling down, and returns when scrolling up. It stays visible near the top of the page and for keyboard navigation. `src/hooks/use-scroll-header.ts` handles direction thresholds, passive scroll events, and cleanup; its measured height sets the anchor-scroll offset. Reduced-motion preferences disable the slide transition.
+
 ## Editing the portfolio
 
 Homepage headings, captions, and shared interface labels live in `src/data/copy.ts`.

@@ -1,6 +1,12 @@
 "use client";
 import { copy } from "@/data/copy";
-import { useEffect, useState, type ReactNode, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type FormEvent,
+} from "react";
 import { motion, MotionConfig, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { site, projects, filters, playgroundItems } from "@/data/portfolio";
@@ -12,6 +18,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Badge } from "./ui/badge";
+import { useScrollHeader } from "@/hooks/use-scroll-header";
 export function Reveal({
   children,
   className = "",
@@ -37,6 +44,8 @@ export function Reveal({
   );
 }
 export function Header() {
+  const headerRef = useRef<HTMLElement>(null);
+  const { hidden, scrolled } = useScrollHeader(headerRef);
   const [dark, setDark] = useState(false);
   useEffect(() => {
     const next = localStorage.getItem("veluee-theme") === "dark";
@@ -50,11 +59,15 @@ export function Header() {
     localStorage.setItem("veluee-theme", next ? "dark" : "light");
   }
   return (
-    <header className="site-header">
+    <header
+      ref={headerRef}
+      className="site-header"
+      data-hidden={hidden}
+      data-scrolled={scrolled}
+    >
       <Link href="/" className="wordmark" aria-label="Veluee home">
         {site.name.toLowerCase()}
         <span>®</span>
-        <small className="brand-caption">{copy.hero.brandCaption}</small>
       </Link>
       <nav aria-label="Main navigation">
         {site.navigation.map((n) => (
